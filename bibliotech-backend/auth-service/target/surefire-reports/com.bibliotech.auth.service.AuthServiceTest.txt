@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.bibliotech.auth.service.AuthServiceTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.408 s -- in com.bibliotech.auth.service.AuthServiceTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.071 s -- in com.bibliotech.auth.service.AuthServiceTest

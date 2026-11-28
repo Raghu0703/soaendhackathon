@@ -6,6 +6,7 @@ import com.bibliotech.auth.entity.Role;
 import com.bibliotech.auth.entity.User;
 import com.bibliotech.auth.exception.DuplicateEmailException;
 import com.bibliotech.auth.exception.InvalidCredentialsException;
+import com.bibliotech.auth.exception.ResourceNotFoundException;
 import com.bibliotech.auth.repository.UserRepository;
 import com.bibliotech.auth.security.JwtUtil;
 import org.junit.jupiter.api.BeforeEach;
@@ -117,5 +118,33 @@ class AuthServiceTest {
         when(userRepository.findByEmail(request.getEmail())).thenReturn(Optional.empty());
 
         assertThrows(InvalidCredentialsException.class, () -> authService.login(request));
+    }
+
+    @Test
+    void getUserByEmail_shouldReturnUserDetails_whenUserExists() {
+        when(userRepository.findByEmail(sampleUser.getEmail())).thenReturn(Optional.of(sampleUser));
+
+        var response = authService.getUserByEmail(sampleUser.getEmail());
+
+        assertEquals(sampleUser.getId(), response.getId());
+        assertEquals(sampleUser.getName(), response.getName());
+        assertEquals(sampleUser.getRole(), response.getRole());
+    }
+
+    @Test
+    void getUserById_shouldReturnUserDetails_whenUserExists() {
+        when(userRepository.findById(sampleUser.getId())).thenReturn(Optional.of(sampleUser));
+
+        var response = authService.getUserById(sampleUser.getId());
+
+        assertEquals(sampleUser.getEmail(), response.getEmail());
+        assertEquals(sampleUser.getRole(), response.getRole());
+    }
+
+    @Test
+    void getUserById_shouldThrowNotFound_whenUserDoesNotExist() {
+        when(userRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> authService.getUserById(99L));
     }
 }

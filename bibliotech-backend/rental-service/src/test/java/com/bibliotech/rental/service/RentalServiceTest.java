@@ -8,6 +8,7 @@ import com.bibliotech.rental.entity.Rental;
 import com.bibliotech.rental.entity.RentalStatus;
 import com.bibliotech.rental.exception.BookUnavailableException;
 import com.bibliotech.rental.exception.DuplicateBorrowingException;
+import com.bibliotech.rental.exception.ResourceNotFoundException;
 import com.bibliotech.rental.repository.RentalRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -194,5 +195,34 @@ class RentalServiceTest {
 
         assertEquals(RentalStatus.RETURNED, response.getStatus());
         assertEquals(BigDecimal.ZERO, response.getFineAmount());
+    }
+
+    @Test
+    @DisplayName("A missing rental cannot be returned")
+    void returnBook_shouldThrowNotFound_whenRentalDoesNotExist() {
+        when(rentalRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> rentalService.returnBook(99L, USER_ID));
+        verify(fineClient, never()).calculateFine(any());
+        verify(bookClient, never()).updateCopyStatus(any(), any(), any());
+        verify(notificationClient, never()).createNotification(any());
+    }
+
+    @Test
+    @DisplayName("A user cannot return another user's rental")
+    void returnBook_shouldRejectRentalOwnedByAnotherUser() {
+        Rental rental = new Rental();
+        rental.setId(52L);
+        rental.setUserId(USER_ID + 1);
+        rental.setBookCopyId(COPY_ID);
+        rental.setDueDate(LocalDate.now());
+        rental.setStatus(RentalStatus.ACTIVE);
+        when(rentalRepository.findById(52L)).thenReturn(Optional.of(rental));
+
+        assertThrows(ResourceNotFoundException.class, () -> rentalService.returnBook(52L, USER_ID));
+        verify(rentalRepository, never()).save(any());
+        verify(fineClient, never()).calculateFine(any());
+        verify(bookClient, never()).updateCopyStatus(any(), any(), any());
+        verify(notificationClient, never()).createNotification(any());
     }
 }
