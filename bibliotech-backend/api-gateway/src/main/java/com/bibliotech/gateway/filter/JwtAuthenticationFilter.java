@@ -7,6 +7,7 @@ import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpResponse;
@@ -25,7 +26,10 @@ import java.util.List;
 @Component
 public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
 
-    private static final String SECRET = "bibliotech-super-secret-key-for-jwt-signing-must-be-long-enough-256bits";
+    private static final String DEFAULT_SECRET = "bibliotech-super-secret-key-for-jwt-signing-must-be-long-enough-256bits";
+
+    @Value("${jwt.secret:bibliotech-super-secret-key-for-jwt-signing-must-be-long-enough-256bits}")
+    private String secret = DEFAULT_SECRET;
 
     private static final List<String> PUBLIC_ENDPOINTS = List.of(
             "/api/auth/register",
@@ -44,7 +48,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         }
         String token = authHeaders.get(0).substring(7);
         try {
-            SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+            SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
             var claims = Jwts.parser().verifyWith(key).build()
                     .parseSignedClaims(token).getPayload();
 

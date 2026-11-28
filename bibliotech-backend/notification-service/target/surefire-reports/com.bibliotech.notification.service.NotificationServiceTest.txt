@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.bibliotech.notification.service.NotificationServiceTest
 -------------------------------------------------------------------------------
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.446 s -- in com.bibliotech.notification.service.NotificationServiceTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.867 s -- in com.bibliotech.notification.service.NotificationServiceTest

@@ -1,0 +1,10 @@
+**/target
+**/run-logs
+**/.env
+.git
+.gitignore
+Dockerfile
+compose.yaml
+DOCKER_SETUP.md
+api-tests.cmd
+api-tests.ps1

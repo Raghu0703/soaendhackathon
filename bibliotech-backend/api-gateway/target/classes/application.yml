@@ -1,5 +1,8 @@
 server:
-  port: 8088
+  port: ${SERVER_PORT:8088}
+
+jwt:
+  secret: ${JWT_SECRET:bibliotech-super-secret-key-for-jwt-signing-must-be-long-enough-256bits}
 
 spring:
   application:
@@ -28,9 +31,19 @@ spring:
           predicates:
             - Path=/api/notifications/**
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true

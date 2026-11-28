@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.bibliotech.rental.service.RentalServiceTest
 -------------------------------------------------------------------------------
-Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.056 s -- in com.bibliotech.rental.service.RentalServiceTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.382 s -- in com.bibliotech.rental.service.RentalServiceTest
